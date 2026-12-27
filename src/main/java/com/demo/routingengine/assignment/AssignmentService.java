@@ -30,6 +30,14 @@ public class AssignmentService {
         return new AssignResponse(request.clientId(), selectedOperator.getId(), selectedOperator.getName(), selectedOperator.getSkills());
     }
 
+    @Transactional
+    public void markAllAsAvailable() {
+        List<Operator> availableOperators = repository.findAllByStatus(OperatorStatus.BUSY);
+        for (Operator operator : availableOperators) {
+            operator.markAsAvailable();
+        }
+    }
+
     private int calculateScore(Set<Skill> operatorSkills, Set<Skill> requiredSkills) {
         int score = 0;
         for (Skill skill : requiredSkills) {
