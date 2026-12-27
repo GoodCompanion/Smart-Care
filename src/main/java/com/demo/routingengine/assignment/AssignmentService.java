@@ -31,11 +31,12 @@ public class AssignmentService {
     }
 
     @Transactional
-    public void markAllAsAvailable() {
+    public int markAllAsAvailable() {
         List<Operator> availableOperators = repository.findAllByStatus(OperatorStatus.BUSY);
         for (Operator operator : availableOperators) {
             operator.markAsAvailable();
         }
+        return availableOperators.size();
     }
 
     private int calculateScore(Set<Skill> operatorSkills, Set<Skill> requiredSkills) {
