@@ -1,0 +1,56 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-seed-test-data
+      author: routing-engine
+      context: "@dev"
+
+      changes:
+        - insert:
+            tableName: operators
+            columns:
+              - column:
+                  name: name
+                  value: "Иван Иванов"
+              - column:
+                  name: status
+                  value: "AVAILABLE"
+
+        - insert:
+            tableName: operators
+            columns:
+              - column:
+                  name: name
+                  value: "Пётр Петров"
+              - column:
+                  name: status
+                  value: "AVAILABLE"
+
+        - insert:
+            tableName: operator_skills
+            columns:
+              - column:
+                  name: operator_id
+                  valueComputed: "(SELECT id FROM operators WHERE name = 'Иван Иванов')"
+              - column:
+                  name: skill
+                  value: "AREST"
+
+        - insert:
+            tableName: operator_skills
+            columns:
+              - column:
+                  name: operator_id
+                  valueComputed: "(SELECT id FROM operators WHERE name = 'Иван Иванов')"
+              - column:
+                  name: skill
+                  value: "CREDIT"
+
+        - insert:
+            tableName: operator_skills
+            columns:
+              - column:
+                  name: operator_id
+                  valueComputed: "(SELECT id FROM operators WHERE name = 'Пётр Петров')"
+              - column:
+                  name: skill
+                  value: "BASIC"

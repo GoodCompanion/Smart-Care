@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: routing-engine
+
+  profiles:
+    active: dev
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+  liquibase:
+    enabled: true
